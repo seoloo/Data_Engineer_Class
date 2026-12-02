@@ -22,6 +22,28 @@ derby.log
 05_kafkacamp/lake/
 05_kafkacamp/jars/
 05_kafkacamp/chk/
+06_mongocamp/backup/
+
+# React Native class: dependencies, caches, native builds and local settings
+07_myapp/**/node_modules/
+07_myapp/**/.expo/
+07_myapp/**/.metro-cache/
+07_myapp/**/.gradle/
+07_myapp/**/Pods/
+07_myapp/**/build/
+07_myapp/**/dist/
+07_myapp/**/.env.*
+07_myapp/**/local.properties
+07_myapp/**/*.jks
+07_myapp/**/*.keystore
+07_myapp/**/*.apk
+07_myapp/**/*.aab
+07_myapp/**/*.ipa
+
+# ML class: downloaded datasets and saved models
+08_mlcamp/data/
+08_mlcamp/models/
+*.joblib
 
 # Local DB / secrets
 db.sqlite3

@@ -11,6 +11,9 @@ $Map = [ordered]@{
     'C:\dstd'      = '03_dstd'
     'C:\sparkcamp' = '04_sparkcamp'
     'C:\kafkacamp' = '05_kafkacamp'
+    'C:\mongocamp' = '06_mongocamp'
+    'C:\myapp'     = '07_myapp'
+    'C:\mlcamp'    = '08_mlcamp'
 }
 
 # Directory names skipped at any depth
@@ -28,8 +31,23 @@ foreach ($src in $Map.Keys) {
         continue
     }
     Write-Host "Sync $src -> $dst"
+    $CourseExcludeDirs = @($ExcludeDirs)
+    $CourseExcludeFiles = @($ExcludeFiles)
+    if ($src -eq 'C:\mongocamp') {
+        # MongoDB dumps and Compass exports are generated during class.
+        $CourseExcludeDirs += 'backup'
+    }
+    if ($src -eq 'C:\mlcamp') {
+        # Large downloaded datasets (creditcard.csv, store-sales) and saved model files are not class material.
+        $CourseExcludeDirs += @('data', 'models')
+    }
+    if ($src -eq 'C:\myapp') {
+        # Keep React Native sources and lockfiles, skipping dependencies and generated output.
+        $CourseExcludeDirs += @('node_modules', '.expo', '.metro-cache', '.gradle', 'Pods', 'build', 'dist')
+        $CourseExcludeFiles += @('.env.*', 'local.properties', '*.jks', '*.keystore', '*.apk', '*.aab', '*.ipa')
+    }
     # /MIR mirrors (also removes files deleted at the source); excluded items are left alone
-    robocopy $src $dst /MIR /XD $ExcludeDirs /XF $ExcludeFiles /NFL /NDL /NJH /NP /R:1 /W:1 | Out-Host
+    robocopy $src $dst /MIR /XD $CourseExcludeDirs /XF $CourseExcludeFiles /NFL /NDL /NJH /NP /R:1 /W:1 | Out-Host
     # robocopy exit codes 0-7 are success, 8+ are failures
     if ($LASTEXITCODE -ge 8) { throw "robocopy failed for $src (exit $LASTEXITCODE)" }
 }

@@ -12,7 +12,7 @@
 
 ## 2. 가장 중요한 규칙
 
-1. **과목 폴더(`01_*` ~ `05_*`)를 직접 고치지 마십시오.** 이 폴더들은 `C:\` 원본의 복사본(미러)입니다. 여기서 고치거나 파일을 추가해도 다음 `sync.ps1` 실행 때 덮어쓰이거나 지워집니다. 고쳐야 하면 `C:\` 원본에서 고치고, 그것도 사용자가 요청했을 때만 합니다.
+1. **과목 폴더(`01_*` ~ `08_*`)를 직접 고치지 마십시오.** 이 폴더들은 `C:\` 원본의 복사본(미러)입니다. 여기서 고치거나 파일을 추가해도 다음 `sync.ps1` 실행 때 덮어쓰이거나 지워집니다. 고쳐야 하면 `C:\` 원본에서 고치고, 그것도 사용자가 요청했을 때만 합니다.
    - 예외: 2026-11-08 사용자 요청으로 `04_sparkcamp/lab`, `05_kafkacamp/lab`에서 수업 시간에 넘어가 비어 있던 셀과 터미널 문제를 저장소에서 직접 채웠습니다. 채운 곳에는 `[보충]` 표시가 있고, 내용은 같은 번호의 `answer`를 기준으로 했습니다. 직접 쓴 셀의 오타 6곳(Spark 13-9·14-11, Kafka 06-5·08-1·08-2·13-1·14-3)도 고치고 `[수정]` 주석을 달았습니다. 이 내용은 `C:\` 원본에 없으므로 수업 PC에서 `sync.ps1`을 실행하면 지워집니다. 동기화하기 전에 사용자에게 먼저 알리십시오.
 2. **커밋과 푸시는 사용자가 합니다.** 사용자가 명시적으로 "커밋해줘", "올려줘"라고 하지 않으면 커밋하거나 푸시하지 마십시오.
 3. **커밋에 AI 표시를 넣지 마십시오.** `Co-Authored-By: Claude ...`, `Generated with ...` 같은 줄을 넣지 않습니다. 작성자는 사용자 한 명만 보여야 합니다.
@@ -31,6 +31,9 @@
 | `C:\dstd` | `03_dstd` | |
 | `C:\sparkcamp` | `04_sparkcamp` | |
 | `C:\kafkacamp` | `05_kafkacamp` | Kafka · Spark 연동 실습 |
+| `C:\mongocamp` | `06_mongocamp` | MongoDB · Compass 쉘 실습 |
+| `C:\myapp` | `07_myapp` | React Native · 프로젝트 생성 후 동기화 |
+| `C:\mlcamp` | `08_mlcamp` | 머신러닝 · `data`, `models` 폴더 제외 |
 | `C:\hadoop` | (올리지 않음) | winutils 바이너리. [setup/hadoop.md](setup/hadoop.md)에 설치 방법만 기록 |
 | `C:\Users\Playdata\Desktop\프로젝트\수업\` 의 일부 파일 | `class_materials/` | 손으로 복사. `sync.ps1` 대상 아님 |
 
@@ -44,8 +47,11 @@ powershell -ExecutionPolicy Bypass -File .\sync.ps1
 - 제외 대상: 폴더 `.venv*`, `venv`, `__pycache__`, `.ipynb_checkpoints`, `.git`, `tmp`, `spark-warehouse`, `out`, `metastore_db`, `ivy`, `lake`, `jars`, `chk` / 파일 `*.pyc`, `*.crc`, `db.sqlite3`, `.env`, `*.log`, `*.exe`, `*.dll`.
 - Spark의 `ivy/`는 다운로드한 라이브러리 캐시, `lake/`는 실행으로 생성한 Delta 테이블입니다. 원본에서 분석 근거로 읽을 수 있지만 저장소에는 복사하지 않습니다.
 - Kafka 연동 실습의 `jars/`는 별도로 받은 라이브러리, `chk/`는 스트리밍 체크포인트입니다. 두 폴더도 동기화에서 제외합니다.
+- MongoDB의 `C:\mongocamp\backup`은 `mongodump` 백업과 Compass 내보내기 결과입니다. MongoDB 과목에 한해 `backup` 폴더를 추가로 제외합니다.
+- React Native의 `C:\myapp`은 `node_modules`, `.expo`, `.metro-cache`, `.gradle`, `Pods`, `build`, `dist`를 추가로 제외합니다. `.env.*`, `local.properties`, `*.jks`, `*.keystore`, `*.apk`, `*.aab`, `*.ipa`도 제외하며 소스·패키지 명세·잠금 파일은 보관합니다.
+- 머신러닝의 `C:\mlcamp`는 `data`(내려받은 `creditcard.csv`, `store-sales` 등 큰 데이터)와 `models`(저장한 `*.joblib` 모델)를 추가로 제외합니다. 둘 다 생성·다운로드 결과이며 GitHub 100MB 제한에 걸릴 수 있습니다. 분석 근거가 필요하면 원본에서 읽습니다.
 - robocopy 종료 코드 0~7은 성공이고, 8 이상이면 실패입니다.
-- 새 과목이 생기면 `sync.ps1`의 `$Map`에 `'C:\새폴더' = '06_새폴더'`를 추가하고, 이 문서 3절 표와 README 목차도 같이 고칩니다.
+- 새 과목이 생기면 `sync.ps1`의 `$Map`에 `'C:\새폴더' = '09_새폴더'`를 추가하고, 이 문서 3절 표와 README 목차도 같이 고칩니다.
 - `sync.ps1`은 ASCII로만 씁니다. PowerShell 5.1은 BOM이 없는 UTF-8 파일의 한글을 깨뜨립니다.
 - **그날의 최신 상태는 항상 `C:\` 원본에 있습니다.** 동기화 전이라면 원본을 읽으십시오.
 
@@ -65,12 +71,16 @@ Data_Engineer_Study/
 ├─ 02_jsonpd/          # 미러 — 수정 금지
 ├─ 03_dstd/            # 미러 — 수정 금지
 ├─ 04_sparkcamp/       # 미러 — 수정 금지
-└─ 05_kafkacamp/       # 미러 — 수정 금지
+├─ 05_kafkacamp/       # 미러 — 수정 금지
+├─ 06_mongocamp/       # 미러 — 수정 금지
+├─ 07_myapp/           # 미러 예정 — 원본 프로젝트 생성 후 동기화
+└─ 08_mlcamp/          # 미러 — 수정 금지
 ```
 
 ## 5. 과목별 안내
 
 Python 실습 파일은 VS Code의 `# %%` 셀 형식입니다. 셀 단위로 `Shift+Enter`를 눌러 위에서부터 순서대로 실행합니다(노트북 `.ipynb`가 아닙니다). Kafka의 `.txt` 실습은 각 문제의 `[어디서]`에 지정된 터미널에서 진행합니다.
+MongoDB의 `.txt` 실습은 Compass의 MongoDB 쉘에서 진행하고, 백업·복원 명령은 안내된 PowerShell에서 실행합니다. 부록 Python만 VS Code의 `# %%` 셀 형식입니다.
 실행할 때는 `activate`하지 않고 원본 폴더의 `.\.venv\Scripts\python.exe`를 직접 부릅니다.
 
 ### 01_pybo — Django 기초 (2026-09-10)
@@ -105,6 +115,28 @@ Python 실습 파일은 VS Code의 `# %%` 셀 형식입니다. 셀 단위로 `Sh
 - `requirements.txt` 기준 패키지는 pyspark 4.1.3, delta-spark 4.4.1, confluent-kafka 2.16.0, pandas 2.3.3, pyarrow 26.0.0, ipykernel 7.4.0입니다. 설치 여부는 별도로 확인합니다.
 - `make_data.py`는 `data/stations.csv`, `tags_mini.jsonl`, `tags_mini_keyed.txt`, `tags_day.jsonl`, `stream_src/part_01.jsonl`~`part_10.jsonl`을 생성합니다. 기존 Spark 수업과 같은 교통카드 태그 로그 구조이며, `tools/replay.py`는 카드 번호를 메시지 키로 사용해 Kafka에 재생하는 도우미입니다.
 - 실행 명령과 실습 위치는 [kafka1.yml](05_kafkacamp/kafka1.yml), [lab/s02_docker.txt](05_kafkacamp/lab/s02_docker.txt)를 참고합니다. 초기화 셀에는 토픽·결과·체크포인트 삭제가 포함될 수 있으므로 분석할 때 코드를 통째로 실행하지 않습니다.
+
+### 06_mongocamp — MongoDB (2026-10-28 ~)
+- 원본은 `C:\mongocamp`입니다. `연습/`과 `정답/`에 각각 STEP 03~14의 `.txt` 12개, 마무리 과제 `.txt` 1개, `부록_파이썬.py` 1개가 있습니다. 배포 파일 범위를 실제 수업 진도로 단정하지 않습니다.
+- 자료 구성: 첫 명령 → 데이터베이스·컬렉션·문서 → 삽입·수정·삭제 → 데이터 가져오기 → find·조건·배열 → aggregate → `$unwind`·`$lookup` → 문서 설계·검증·unique → 인덱스·가져오기·내보내기·백업·복원입니다.
+- `시작하기.md`는 MongoDB Community Server 8.0과 Compass, STEP 14의 Database Tools 설치를 안내합니다. 설치 여부·실제 버전은 별도 확인합니다. 접속 URI는 `mongodb://localhost:27017`, 실습 DB는 `starcoffee`, 복원 DB는 `starcoffee_restore`입니다.
+- `data/members.json`은 회원 120건, `orders.json`은 주문 800건, `menu_추가.csv`는 추가 메뉴 5건입니다. 주문의 `items`는 내장 배열이므로 펼친 뒤 주문 단위 `total_amt`를 다시 합산하면 중복될 수 있습니다.
+- `.txt`는 문제·작성 명령을 저장하는 메모장용 파일이며 `.js`로 바꾸지 않습니다. `99_리셋.txt`에는 `dropDatabase()`가 있으므로 분석 목적으로 실행하지 않습니다. `backup/`은 생성 결과라 미러·Git에서 제외합니다.
+- 부록은 `pymongo.MongoClient`로 같은 DB를 읽고, 집계 결과를 선택적으로 pandas 표로 바꾸는 실습입니다. 자세한 실행 안내는 [06_mongocamp/시작하기.md](06_mongocamp/시작하기.md)를 봅니다.
+
+### 07_myapp — React Native (2026-10-29 경로 등록)
+- 사용자가 지정한 수업 원본은 `C:\myapp`입니다. 2026-10-29 확인 시 폴더가 비어 있으며, 이후 React Native 프로젝트가 들어올 예정입니다. 프로젝트·실습 파일·패키지·버전을 아직 확정하지 않습니다.
+- `sync.ps1`에 `C:\myapp` → `07_myapp` 매핑을 등록했습니다. 프로젝트가 생기면 동기화하며, 빈 폴더를 Git에 남기기 위해 미러에 별도 파일을 만들지 않습니다.
+- 프로젝트 생성·패키지 설치·앱 실행은 사용자가 요청했을 때 원본에서 진행합니다. 저장소 미러에서 설치·실행하거나 소스를 직접 수정하지 않습니다.
+- 실제 파일이 들어온 뒤 `package.json`·잠금 파일·프로젝트 안내를 읽어 실행 방식과 수업 진도를 확인합니다. Expo 사용 여부 등은 미리 가정하지 않습니다.
+
+### 08_mlcamp — 머신러닝 (2026-12-02 저장소 반영)
+- 원본은 `C:\mlcamp`입니다. `lab/`은 실습 문제, `answer/`는 정답이며 각각 `s02`~`s13`과 마무리 `sH_practice.py`가 있습니다. Python `# %%` 셀 형식이고, 첫 셀이 `os.chdir(r"C:\mlcamp")`를 하므로 상대경로(`data/...`)는 원본 폴더 기준입니다. 파일이 있다는 사실과 실제 수업 진도는 구분합니다.
+- 1부 분류(신용카드 사기 탐지, 284,807건): s03 데이터 → s04 나누기·학습·채점 → s05 정확도의 함정과 지표 → s06 스케일·로지스틱 회귀·파이프라인 → s07 랜덤 포레스트 → s08 확률과 기준선(threshold) → s09 실험 기록 → s10 `joblib` 저장·불러오기·한 건 예측.
+- 2부 회귀(Store Sales, 슈퍼마켓 54곳·약 300만 줄): s11 데이터 읽기 → s12 MAE·RMSE와 일주일 전 매출 기준선 → s13 lag 변수와 누수.
+- 패키지: pandas 3.0.5, numpy 2.5.4, scikit-learn 1.9.1, matplotlib 3.11.2, joblib 1.6.0, ipykernel. 설치 여부는 별도로 확인합니다.
+- 데이터는 `data/creditcard.csv`와 `data/store-sales/`(예: `train.csv`)이며 직접 내려받는 자료입니다. 저장소에는 없으므로 이 코드를 실행하거나 결과를 재현하려면 `C:\mlcamp\data`가 필요합니다. 정답 파일의 `# ── 결과 ──` 주석에서 기대 출력을 읽을 수 있습니다.
+- `s10`은 `models/`와 `data/sample_tx.json`을 만들고, 일부 셀은 `os.remove`로 임시 파일을 지웁니다. 분석 목적으로 코드를 통째로 실행하지 않습니다.
 
 ## 6. 일별 기록 (daily-log)
 

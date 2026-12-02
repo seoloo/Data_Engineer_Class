@@ -11,10 +11,16 @@
 | [03_dstd](03_dstd) | 2026-10-07 ~ | 수업 완료 | 데이터 표준화 · AI Ready Data | 원천 탐색, 표준사전·매핑표, 품질규칙·변환규칙, AS-IS/TO-BE 모델링, MySQL DDL (day01~day05) |
 | [04_sparkcamp](04_sparkcamp) | 2026-10-20 ~ | 수업 중 | Apache Spark | DataFrame, 스키마, groupBy, 시간, join, Spark SQL, 시간 창, 정제, 파티션, Parquet, Delta, Streaming (s03~s20) |
 | [05_kafkacamp](05_kafkacamp) | 2026-10-26 ~ | 수업 중 | Apache Kafka | Docker 구성, 토픽·파티션·키·오프셋, 프로듀서·컨슈머·그룹, 전달 보장, Spark·Delta 파이프라인, 성능 측정 (s02~s17, sH) |
+| [06_mongocamp](06_mongocamp) | 2026-10-28 ~ | 수업 중 | MongoDB | 데이터베이스·컬렉션·문서, CRUD, 조건·배열, aggregate, 펼치기·결합, 문서 검증, 인덱스·백업 (STEP 03~14, 마무리 과제) |
+| `07_myapp` (동기화 예정) | 2026-10-29 ~ | 프로젝트 생성 전 | React Native | 원본 `C:\myapp`에 수업 프로젝트가 들어올 예정. 구체적인 구성·진도는 프로젝트 생성 후 확인 |
+| [08_mlcamp](08_mlcamp) | 2026-12-02 반영 | 수업 중 | 머신러닝 (scikit-learn) | 카드 사기 탐지(분류): 데이터 탐색, 학습·평가, 스케일·파이프라인, 랜덤 포레스트, 기준선(threshold), 실험 기록, 모델 저장 / Store Sales(회귀): MAE·RMSE, lag 변수와 누수 (s02~s13, sH) |
 
 - `04_sparkcamp/lab` 은 내가 푼 실습, `04_sparkcamp/answer` 는 정답입니다.
 - `05_kafkacamp`도 `lab`과 `answer`로 나뉩니다. Python 파일은 셀 단위로, `.txt` 문제는 안내된 터미널에서 실습합니다. Docker 구성과 실행 명령은 [kafka1.yml](05_kafkacamp/kafka1.yml), [s02_docker.txt](05_kafkacamp/lab/s02_docker.txt)를 참고하세요.
 - 두 과목의 `lab`에서 수업 시간에 넘어가 비어 있던 셀과 터미널 문제는 `answer` 정답을 기준으로 채웠고, `[보충]` 표시를 달았습니다. 그 아래 결과는 직접 실행한 값이 아니라 정답 파일의 기대 출력입니다. 보충하지 않은 셀이 내가 수업에서 직접 쓴 코드입니다. 그중 오타를 고친 줄에는 `[수정]` 주석으로 원래 값을 남겼습니다.
+- `06_mongocamp`는 `연습`과 `정답`으로 나뉩니다. `.txt` 문제를 보면서 Compass의 MongoDB 쉘에서 명령을 실행하고, 작성한 명령을 연습 파일에 저장합니다. 수업 데이터는 회원 120건·주문 800건과 추가 메뉴 CSV 5건이며, 접속·설치 안내는 [시작하기](06_mongocamp/시작하기.md)에 있습니다. 목차의 범위는 배포 자료 구성이며 실제 완료 진도는 수업 종료 후 따로 기록합니다.
+- `08_mlcamp`도 `lab`과 `answer`로 나뉩니다. 실습 데이터(`creditcard.csv`, `store-sales`)와 저장한 모델(`models/`)은 용량이 크고 내려받는 자료라 올리지 않습니다. 수업 폴더 `C:\mlcamp\data`에 따로 받아 둡니다.
+- React Native 수업 경로는 `C:\myapp`입니다. 2026-10-29 확인 시 빈 폴더이며, 이후 프로젝트가 생기면 `sync.ps1`로 `07_myapp`에 반영합니다. 패키지 설치·앱 실행은 원본에서 진행하고, `node_modules`·캐시·빌드 결과는 복사하지 않습니다.
 - Spark STEP 03~14의 `lab`에는 각 셀의 목적과 함수 동작을 설명하는 `# [셀 설명]`, `# [동작]` 주석이 있습니다. 미작성 셀의 실습 의도와 현재 코드에서 확인할 점도 함께 적었습니다.
 - 과목 오리엔테이션 슬라이드 등 강의 자료는 [class_materials](class_materials)에 있습니다.
 - 실행 환경 준비는 각 폴더의 `시작하기` 문서와 [setup/hadoop.md](setup/hadoop.md)를 보세요.
@@ -70,7 +76,7 @@
 
 ## 작업 흐름
 
-수업은 가상환경·경로 문제로 `C:\pybo`, `C:\jsonpd`, `C:\dstd`, `C:\sparkcamp`, `C:\kafkacamp` 에서 진행합니다.
+수업은 가상환경·경로 문제로 `C:\pybo`, `C:\jsonpd`, `C:\dstd`, `C:\sparkcamp`, `C:\kafkacamp`, `C:\mongocamp`, `C:\myapp`, `C:\mlcamp` 에서 진행합니다.
 이 저장소에는 [sync.ps1](sync.ps1)로 복사해서 올립니다.
 
 ```powershell
@@ -83,7 +89,9 @@ git push
 
 - `sync.ps1`은 원본 폴더를 미러링합니다 (원본에서 지운 파일은 저장소에서도 지워집니다).
 - 가상환경(`.venv`), `__pycache__`, Spark·Kafka 실행 결과(`out`, `tmp`, `spark-warehouse`, `lake`, `chk`), 라이브러리 폴더(`ivy`, `jars`), `db.sqlite3`, `.env`, `exe/dll`은 복사하지 않습니다.
-- 새 과목이 생기면 `sync.ps1`의 `$Map`에 `'C:\새폴더' = '06_새폴더'` 한 줄을 추가합니다.
+- MongoDB의 `backup` 폴더는 백업·내보내기 결과이므로 동기화와 Git 추적에서 제외합니다.
+- React Native의 `node_modules`, `.expo`, `.metro-cache`, `.gradle`, `Pods`, `build`, `dist`와 로컬 환경·서명·배포 파일은 제외합니다. 소스와 패키지 명세·잠금 파일은 동기화합니다.
+- 새 과목이 생기면 `sync.ps1`의 `$Map`에 `'C:\새폴더' = '08_새폴더'` 한 줄을 추가합니다.
 
 ## AI 에이전트용 안내
 
