@@ -43,6 +43,10 @@ derby.log
 # ML class: downloaded datasets and saved models
 08_mlcamp/data/
 08_mlcamp/models/
+08_mlcamp/mlartifacts/
+08_mlcamp/mlruns/
+08_mlcamp/mlflow.db
+08_mlcamp/mlflow.db-*
 *.joblib
 
 # Local DB / secrets

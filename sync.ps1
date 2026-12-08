@@ -38,8 +38,9 @@ foreach ($src in $Map.Keys) {
         $CourseExcludeDirs += 'backup'
     }
     if ($src -eq 'C:\mlcamp') {
-        # Large downloaded datasets (creditcard.csv, store-sales) and saved model files are not class material.
-        $CourseExcludeDirs += @('data', 'models')
+        # Keep downloaded datasets, saved models and MLflow-generated tracking outputs local.
+        $CourseExcludeDirs += @('data', 'models', 'mlartifacts', 'mlruns')
+        $CourseExcludeFiles += @('mlflow.db', 'mlflow.db-*')
     }
     if ($src -eq 'C:\myapp') {
         # Keep React Native sources and lockfiles, skipping dependencies and generated output.

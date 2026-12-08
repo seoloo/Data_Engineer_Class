@@ -1,0 +1,19 @@
+# 파트 1 (그대로)
+pandas==3.1.0
+numpy==2.5.4
+scikit-learn==1.9.1
+matplotlib==3.11.2
+joblib==1.6.0
+ipykernel==7.4.0
+# 파트 2
+mlflow==3.17.2
+fastapi==0.162.0
+uvicorn[standard]==0.54.0
+python-multipart==0.0.32
+requests==2.34.2
+httpx==0.28.1
+pytest==9.2.0
+onnx==1.23.2
+onnxruntime==1.31.1
+pillow==13.0.0
+opencv-python-headless==5.0.0.93

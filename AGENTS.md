@@ -50,6 +50,7 @@ powershell -ExecutionPolicy Bypass -File .\sync.ps1
 - MongoDB의 `C:\mongocamp\backup`은 `mongodump` 백업과 Compass 내보내기 결과입니다. MongoDB 과목에 한해 `backup` 폴더를 추가로 제외합니다.
 - React Native의 `C:\myapp`은 `node_modules`, `.expo`, `.metro-cache`, `.gradle`, `Pods`, `build`, `dist`를 추가로 제외합니다. `.env.*`, `local.properties`, `*.jks`, `*.keystore`, `*.apk`, `*.aab`, `*.ipa`도 제외하며 소스·패키지 명세·잠금 파일은 보관합니다.
 - 머신러닝의 `C:\mlcamp`는 `data`(내려받은 `creditcard.csv`, `store-sales` 등 큰 데이터)와 `models`(저장한 `*.joblib` 모델)를 추가로 제외합니다. 둘 다 생성·다운로드 결과이며 GitHub 100MB 제한에 걸릴 수 있습니다. 분석 근거가 필요하면 원본에서 읽습니다.
+- MLflow의 `C:\mlcamp\mlartifacts`, `mlruns`, `mlflow.db`와 `mlflow.db-*`는 실행으로 생성되는 모델 아티팩트·추적 DB·보조 파일이므로 동기화와 Git에서 제외합니다. 실험 근거는 원본 DB를 읽기 전용으로 조회할 수 있지만, 분석 목적으로 서버 시작·초기화·run 삭제·학습 셀을 실행하지 않습니다.
 - robocopy 종료 코드 0~7은 성공이고, 8 이상이면 실패입니다.
 - 새 과목이 생기면 `sync.ps1`의 `$Map`에 `'C:\새폴더' = '09_새폴더'`를 추가하고, 이 문서 3절 표와 README 목차도 같이 고칩니다.
 - `sync.ps1`은 ASCII로만 씁니다. PowerShell 5.1은 BOM이 없는 UTF-8 파일의 한글을 깨뜨립니다.
@@ -137,6 +138,12 @@ MongoDB의 `.txt` 실습은 Compass의 MongoDB 쉘에서 진행하고, 백업·�
 - 패키지: pandas 3.0.5, numpy 2.5.4, scikit-learn 1.9.1, matplotlib 3.11.2, joblib 1.6.0, ipykernel. 설치 여부는 별도로 확인합니다.
 - 데이터는 `data/creditcard.csv`와 `data/store-sales/`(예: `train.csv`)이며 직접 내려받는 자료입니다. 저장소에는 없으므로 이 코드를 실행하거나 결과를 재현하려면 `C:\mlcamp\data`가 필요합니다. 정답 파일의 `# ── 결과 ──` 주석에서 기대 출력을 읽을 수 있습니다.
 - `s10`은 `models/`와 `data/sample_tx.json`을 만들고, 일부 셀은 `os.remove`로 임시 파일을 지웁니다. 분석 목적으로 코드를 통째로 실행하지 않습니다.
+
+### 08_mlcamp 파트 2 — MLflow·모델 제공 (2026-12-07 자료 배포)
+- `lab/`과 `answer/`에 `p2_s02`~`p2_s12`, `p2_sH_practice.py`가 배포됐습니다. 구성은 MLflow 준비 → run·설정·지표 → 실험 비교·데이터 기록 → 모델 로깅 → 레지스트리 → FastAPI → 단건·다건 예측 → 모델 교체·검사 → ONNX 이미지 예측과 API입니다. 실제 진행 범위는 일별 기록을 확인합니다.
+- `requirements_p2.txt`에는 pandas 3.1.0, mlflow 3.17.2, fastapi 0.162.0, uvicorn 0.54.0, onnxruntime 1.31.1 등이 지정돼 있습니다. 파트 1 명세와 pandas 버전이 다르므로 파일별 명세를 구분하며, 실제 설치 여부는 별도 확인합니다.
+- 실습의 추적 서버 주소는 `http://127.0.0.1:5000`입니다. `serving/app.py`는 수업에서 채울 뼈대이고, 완성 단계별 코드는 `answer/serving/`, API 검사 예시는 `answer/tests/`에 있습니다. 배포된 정답 파일을 현재 구현된 API로 해석하지 않습니다.
+- `get_vision_files.py`는 이후 이미지 실습에 쓸 ONNX 모델·이름표·사진을 `models/`와 `data/`로 내려받는 도우미입니다. 분석 과정에서 실행하지 않습니다.
 
 ## 6. 일별 기록 (daily-log)
 
