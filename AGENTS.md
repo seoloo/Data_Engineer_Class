@@ -142,7 +142,7 @@ MongoDB의 `.txt` 실습은 Compass의 MongoDB 쉘에서 진행하고, 백업·�
 ### 08_mlcamp 파트 2 — MLflow·모델 제공 (2026-12-07 자료 배포)
 - `lab/`과 `answer/`에 `p2_s02`~`p2_s12`, `p2_sH_practice.py`가 배포됐습니다. 구성은 MLflow 준비 → run·설정·지표 → 실험 비교·데이터 기록 → 모델 로깅 → 레지스트리 → FastAPI → 단건·다건 예측 → 모델 교체·검사 → ONNX 이미지 예측과 API입니다. 실제 진행 범위는 일별 기록을 확인합니다.
 - `requirements_p2.txt`에는 pandas 3.1.0, mlflow 3.17.2, fastapi 0.162.0, uvicorn 0.54.0, onnxruntime 1.31.1 등이 지정돼 있습니다. 파트 1 명세와 pandas 버전이 다르므로 파일별 명세를 구분하며, 실제 설치 여부는 별도 확인합니다.
-- 실습의 추적 서버 주소는 `http://127.0.0.1:5000`입니다. `serving/app.py`는 수업에서 채울 뼈대이고, 완성 단계별 코드는 `answer/serving/`, API 검사 예시는 `answer/tests/`에 있습니다. 배포된 정답 파일을 현재 구현된 API로 해석하지 않습니다.
+- 실습의 추적 서버 주소는 `http://127.0.0.1:5000`입니다. 2026-12-08 기준 `serving/app.py`는 STEP 08의 `/health`·`/predict` 앱이며, STEP 07 코드는 삼중 따옴표 문자열에 보관돼 실행되지 않습니다. 별명의 버전을 시작 시 한 번 읽어 메모리에 보관합니다. 단계별 정답은 `answer/serving/`, API 검사 예시는 `answer/tests/`에 있으며, 배포와 실제 완료 범위는 구분합니다.
 - `get_vision_files.py`는 이후 이미지 실습에 쓸 ONNX 모델·이름표·사진을 `models/`와 `data/`로 내려받는 도우미입니다. 분석 과정에서 실행하지 않습니다.
 
 ## 6. 일별 기록 (daily-log)

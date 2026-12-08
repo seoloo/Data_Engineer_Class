@@ -38,19 +38,22 @@ print("API 주소:", API, "· 시험용 거래", len(samples), "건")
 # %% [08-1] serving\app.py 를 카드 사기 탐지 API 로 바꾸십시오(STEP 07 의 내용은 지웁니다). 저장 후 터미널 ② 에 "모델 준비" 가 뜨면, 셀에서 /health 를
 #    부르십시오.
 #    ▶ 편집기: serving\app.py 를 고치고 Ctrl+S (정답: answer\serving · answer\tests 의 같은 STEP 파일)
-
+print(requests.get(f"{API}/health").json())
 
 
 
 
 # %% [08-2] 시험용 거래 첫 건(samples[0]["tx"])을 /predict 로 보내고 답을 찍으십시오.
-
+r = requests.post(f"{API}/predict", json=samples[0]["tx"])
+print(r.status_code, r.json())
 
 
 
 
 # %% [08-3] 시험용 거래 5건을 하나씩 보내 정답 · 확률 · 판정을 나란히 찍으십시오.
-
+for s in samples:
+    a = requests.post(f"{API}/predict", json=s["tx"]).json()
+    print("정답", s["label"], "→ 확률", a["fraud_probability"], "· 판정", "사기" if a["is_fraud"] else "정상")
 
 
 
